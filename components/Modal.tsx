@@ -15,6 +15,7 @@ const getHeaderStyles = (variant: CardVariant) => {
         case 'purple': return 'bg-card-purple text-black';
         case 'beige': return 'bg-card-beige text-black';
         case 'orange': return 'bg-card-orange text-black';
+        case 'green': return 'bg-card-green text-black';
         default: return 'bg-white text-black';
     }
 }
@@ -77,8 +78,9 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, content, variant 
       {/* Content Area */}
       <div className="flex-1 overflow-y-auto bg-[#F4F4F4]">
         <div className="max-w-3xl mx-auto px-6 py-16 md:py-24 animate-fade-in-up delay-300 opacity-0 fill-mode-forwards" style={{ animationDelay: '300ms' }}>
-             <div className="prose prose-lg md:prose-xl max-w-none text-gray-800 [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:mb-6 [&>h1]:mt-10 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mb-4 [&>h2]:mt-8 [&>h3]:text-xl [&>h3]:font-bold [&>h3]:mb-3 [&>h3]:mt-6 [&>p]:mb-4 [&>p]:leading-relaxed [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4 [&>li]:mb-2 [&>strong]:text-black [&>strong]:font-bold">
-                 <ReactMarkdown>{content}</ReactMarkdown>
+             <div className="prose prose-lg md:prose-xl max-w-none text-gray-800 [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:mb-6 [&>h1]:mt-10 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mb-4 [&>h2]:mt-8 [&>h3]:text-xl [&>h3]:font-bold [&>h3]:mb-3 [&>h3]:mt-6 [&>p]:mb-4 [&>p]:leading-relaxed [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4 [&>li]:mb-2 [&>strong]:text-black [&>strong]:font-bold [&>img]:rounded-2xl [&>img]:shadow-2xl [&>img]:border-4 [&>img]:border-white/50">
+                 {/* urlTransform prop added to bypass default protocol security which blocks data: images */}
+                 <ReactMarkdown urlTransform={(url) => url}>{content}</ReactMarkdown>
              </div>
              
              {/* Footer Action */}

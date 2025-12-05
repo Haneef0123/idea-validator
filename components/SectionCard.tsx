@@ -10,6 +10,8 @@ const getVariantClasses = (variant: CardVariant) => {
       return 'bg-card-beige text-black';
     case 'orange':
       return 'bg-card-orange text-black';
+    case 'green':
+      return 'bg-card-green text-black';
     default:
       return 'bg-white text-black';
   }

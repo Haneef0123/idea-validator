@@ -4,6 +4,7 @@ export enum AppStage {
   GENERATING_PRD = 'GENERATING_PRD',
   ANALYZING_TECH = 'ANALYZING_TECH',
   PLANNING = 'PLANNING',
+  GENERATING_DESIGNS = 'GENERATING_DESIGNS',
   COMPLETE = 'COMPLETE',
   ERROR = 'ERROR'
 }
@@ -14,9 +15,10 @@ export interface GenerationData {
   prd: string;
   techAnalysis: string;
   implementationPlan: string;
+  designs: string;
 }
 
-export type CardVariant = 'purple' | 'beige' | 'orange' | 'default';
+export type CardVariant = 'purple' | 'beige' | 'orange' | 'green' | 'default';
 
 export interface SectionCardProps {
   title: string;

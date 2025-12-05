@@ -3,7 +3,7 @@ import SectionCard from './components/SectionCard';
 import Modal from './components/Modal';
 import { ArrowRight } from './components/Icons';
 import { AppStage, GenerationData, CardVariant } from './types';
-import { generateResearch, generatePRD, generateTechAnalysis, generatePlan } from './services/geminiService';
+import { generateResearch, generatePRD, generateTechAnalysis, generatePlan, generateDesign } from './services/geminiService';
 
 function App() {
   const [stage, setStage] = useState<AppStage>(AppStage.IDLE);
@@ -13,7 +13,8 @@ function App() {
     researchContext: '',
     prd: '',
     techAnalysis: '',
-    implementationPlan: ''
+    implementationPlan: '',
+    designs: ''
   });
   
   const [modalState, setModalState] = useState<{ isOpen: boolean; title: string; content: string; variant: CardVariant }>({
@@ -69,6 +70,11 @@ function App() {
       setStage(AppStage.PLANNING);
       const plan = await generatePlan(tech);
       setData(prev => ({ ...prev, implementationPlan: plan }));
+
+      // Step 5: Designs
+      setStage(AppStage.GENERATING_DESIGNS);
+      const designs = await generateDesign(inputIdea);
+      setData(prev => ({ ...prev, designs }));
 
       setStage(AppStage.COMPLETE);
 
@@ -198,6 +204,18 @@ function App() {
                 onClick={() => openModal("Implementation Plan", data.implementationPlan, "orange")}
             />
 
+            {/* 4. Visual Design Card */}
+             <SectionCard 
+                title="Visual Design"
+                subtitle="The Look"
+                number="04"
+                variant="green"
+                isLoading={stage === AppStage.GENERATING_DESIGNS}
+                isActive={!!data.implementationPlan}
+                isCompleted={!!data.designs}
+                onClick={() => openModal("Visual Design", data.designs, "green")}
+            />
+
         </div>
 
         {stage === AppStage.COMPLETE && (
@@ -207,7 +225,7 @@ function App() {
                     onClick={() => {
                         setStage(AppStage.IDLE);
                         setInputIdea('');
-                        setData({ idea: '', researchContext: '', prd: '', techAnalysis: '', implementationPlan: '' });
+                        setData({ idea: '', researchContext: '', prd: '', techAnalysis: '', implementationPlan: '', designs: '' });
                     }}
                     className="text-black underline font-bold hover:text-card-orange transition-colors"
                 >
